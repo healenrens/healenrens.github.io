@@ -23,7 +23,17 @@
 :root { color-scheme: light; --navy: #043361; --link: #147aa8; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 28px; }
-body { font-size: 17px; line-height: 1.5; padding: 0; }
+body {
+  --sky-depth: 150px;
+  font-size: 17px;
+  line-height: 1.5;
+  padding: 0;
+  background:
+    radial-gradient(ellipse 44rem 22rem at 100% 0%, #e6edf977, transparent),
+    radial-gradient(ellipse 62% 11rem at 80% 100%, #b4c7e275, transparent),
+    radial-gradient(ellipse 54% 9rem at 12% 100%, #ccc6e16b, transparent),
+    linear-gradient(to top, #e5ecf6, #f3f6fb var(--sky-depth), #fff calc(var(--sky-depth) + 14rem));
+}
 a { color: var(--link); }
 a:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: 5px; border-radius: 2px; }
@@ -95,16 +105,27 @@ header.profile { width: auto; float: none; position: sticky; top: 48px; padding:
 .rightly-brand img { flex: none; width: 20px; height: 20px; padding: 2px; background: #20262c; border-radius: 4px; }
 .experience-list > li > strong { text-align: left; line-height: 1.3; }
 .work-period { color: #546677; font-size: 15px; font-variant-numeric: tabular-nums; text-align: right; }
-footer.site-footer { width: auto; float: none; position: static; display: flex; justify-content: space-between; gap: 15px; padding-top: 17px; border-top: 1px solid #edf0f2; color: #8d939b; text-align: left; font-size: 12px; }
+footer.site-footer { width: auto; float: none; position: static; display: flex; justify-content: space-between; gap: 15px; padding-top: 17px; border-top: 1px solid #dce3ec; color: #697788; text-align: left; font-size: 12px; }
 
-.galaxy { position: relative; width: 100%; height: 150px; overflow: hidden; pointer-events: none; background: linear-gradient(#fff 0%, #f1f4fa 12%, #a0aec5 27%, #3a4966 43%, #111e38 64%, #070e20 100%); }
-.galaxy::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#fff 0%, #ffffffb0 10%, #ffffff00 42%); }
-.galaxy-nebula { position: absolute; inset: 25% -15% -25%; transform: rotate(-10deg); background: radial-gradient(ellipse at 30% 52%, #8e8de63d, transparent 45%), radial-gradient(ellipse at 63% 48%, #c8dff959, transparent 39%), radial-gradient(ellipse at 78% 38%, #71bdd733, transparent 35%); filter: blur(20px); animation: nebula-breathe 16s ease-in-out infinite alternate; }
-.galaxy-stars { position: absolute; inset: 0; width: 100%; height: 100%; }
-.galaxy-stars-distant { animation: starlight 7s ease-in-out infinite alternate; }
-.galaxy-stars-near { animation: starlight 10s ease-in-out -5s infinite alternate-reverse; }
-@keyframes starlight { from { opacity: .55; } to { opacity: 1; } }
-@keyframes nebula-breathe { from { opacity: .6; transform: rotate(-10deg) scale(1); } to { opacity: 1; transform: rotate(-10deg) scale(1.08); } }
+.galaxy { position: relative; width: 100%; height: var(--sky-depth); pointer-events: none; }
+.galaxy::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(174deg, transparent 33%, #ffffff70 54%, transparent 72%);
+  mask-image: radial-gradient(ellipse at 52% 67%, #000 8%, transparent 72%);
+}
+.galaxy-stars {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: calc(100% + 40px);
+  mask-image: linear-gradient(to bottom, transparent, #000 37%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .galaxy-glints { animation: starlight 9s ease-in-out infinite alternate; }
+}
+@keyframes starlight { from { opacity: .56; } to { opacity: .96; } }
 
 @media (max-width: 960px) {
   div.wrapper { width: min(760px, calc(100% - 48px)); margin: 0 auto; grid-template-columns: 190px minmax(0, 1fr); gap: 32px; }
@@ -122,7 +143,7 @@ footer.site-footer { width: auto; float: none; position: static; display: flex; 
   .work-period { grid-column: 2; align-self: start; text-align: left; }
 }
 @media (max-width: 680px) {
-  .galaxy { height: 110px; }
+  body { --sky-depth: 110px; }
   div.wrapper { display: block; width: calc(100% - 40px); max-width: 540px; }
   header.profile { position: static; padding-top: 34px; }
   .portrait { width: 150px; height: 150px; margin-bottom: 19px; }
@@ -144,9 +165,9 @@ footer.site-footer { width: auto; float: none; position: static; display: flex; 
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .galaxy-stars, .galaxy-nebula { animation: none; }
 }
 @media print {
+  body { background: #fff; }
   div.wrapper { width: 100%; grid-template-columns: 210px minmax(0, 1fr); gap: 35px; }
   header.profile { position: static; }
   .paper { break-inside: avoid; }
