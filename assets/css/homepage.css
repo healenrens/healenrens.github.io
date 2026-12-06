@@ -72,22 +72,28 @@ header.profile { width: auto; float: none; position: sticky; top: 48px; padding:
 .paper-links a { display: inline-block; padding: 1px 9px; border: 1px solid #697888; border-radius: 3px; color: #3b4f61; font-size: 13px; line-height: 1.5; }
 .paper-links a:hover { background: #f1f6fa; text-decoration: none; border-color: var(--navy); }
 
-.experience-list { margin: 0; padding: 0; list-style: none; }
-.experience-list li {
+.experience-list {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 9rem;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) max-content;
+  column-gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.experience-list > li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
-  gap: 4px 20px;
   padding: 14px 0;
 }
 .experience-list li + li { border-top: 1px solid #e8edf0; }
-.employers { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-.employers a { display: inline-flex; align-items: center; }
-.employers img { display: block; width: auto; height: auto; max-width: 100px; max-height: 25px; }
-.pyromind-brand { max-width: 100%; padding: 6px 8px; border-radius: 4px; background: #181828; }
-.employers .pyromind-brand img { width: 134px; max-width: 100%; }
-.rightly-brand { gap: 4px; color: #20262c; font: 600 11px/1.2 system-ui, sans-serif; }
-.rightly-brand img { width: 24px; height: 24px; padding: 3px; background: #20262c; border-radius: 4px; object-fit: contain; }
+.employers { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; }
+.employers a { display: inline-flex; align-items: center; width: 100px; max-width: 100%; height: 24px; }
+.employers img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: left center; }
+.rightly-brand { gap: 3px; color: #20262c; font: 600 10px/1.2 system-ui, sans-serif; white-space: nowrap; }
+.rightly-brand img { flex: none; width: 20px; height: 20px; padding: 2px; background: #20262c; border-radius: 4px; }
+.experience-list > li > strong { text-align: left; line-height: 1.3; }
 .work-period { color: #546677; font-size: 15px; font-variant-numeric: tabular-nums; text-align: right; }
 footer.site-footer { width: auto; float: none; position: static; display: flex; justify-content: space-between; gap: 15px; padding-top: 17px; border-top: 1px solid #edf0f2; color: #8d939b; text-align: left; font-size: 12px; }
 
@@ -110,9 +116,10 @@ footer.site-footer { width: auto; float: none; position: static; display: flex; 
   .content { padding-top: 39px; }
   .paper { grid-template-columns: 135px minmax(0, 1fr); gap: 16px; }
   .paper-visual img { height: 98px; }
-  .experience-list li { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 0 12px; }
+  .experience-list { grid-template-columns: minmax(0, min(40%, 15rem)) minmax(0, 1fr); column-gap: 16px; }
   .employers { grid-row: span 2; }
-  .work-period { grid-column: 2; text-align: left; }
+  .experience-list > li > strong { align-self: end; }
+  .work-period { grid-column: 2; align-self: start; text-align: left; }
 }
 @media (max-width: 680px) {
   .galaxy { height: 110px; }
@@ -131,6 +138,9 @@ footer.site-footer { width: auto; float: none; position: static; display: flex; 
   .paper-visual img { height: 125px; }
   .paper-info h3 { font-size: 19px; }
   .paper-info p { font-size: 16px; }
+}
+@media (max-width: 480px) {
+  .experience-list { grid-template-columns: 100px minmax(0, 1fr); column-gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
