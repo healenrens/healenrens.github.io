@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Haoming Xu | Academic Homepage</title>
-    <meta name="description" content="Haoming Xu, University of Chinese Academy of Sciences. Research in robotics, multimodal learning, and autonomous driving.">
+    <meta name="description" content="Haoming Xu is a master's student at UCAS working at Pyromind Dynamic on real-world robotics, reinforcement learning, Robot Use agents, and direct robot control.">
     <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./assets/css/minimal-light.css">
     <link rel="stylesheet" href="./assets/css/homepage.css">
@@ -19,6 +19,7 @@
         </div>
         <h1>Haoming Xu</h1>
         <p class="affiliation">University of Chinese<br>Academy of Sciences</p>
+        <p class="current-work">Currently at <strong>Pyromind Dynamic</strong></p>
         <div class="profile-links">
           <a href="mailto:xuhaoming24@mails.ucas.ac.cn" aria-label="Email Haoming Xu" title="xuhaoming24@mails.ucas.ac.cn">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm1 2v.5l8 5.33 8-5.33V6H4Zm16 3-8 5.33L4 9v9h16V9Z"/></svg>
@@ -44,7 +45,8 @@
         </div>
         <nav class="section-nav" aria-label="Page sections">
           <a href="#about-me">About</a><span aria-hidden="true">·</span>
-          <a href="#publications">Publications</a>
+          <a href="#publications">Publications</a><span aria-hidden="true">·</span>
+          <a href="#experience">Experience</a>
         </nav>
       </header>
 
@@ -52,7 +54,7 @@
         <section id="about-me" aria-labelledby="about-heading">
           <h2 id="about-heading">About Me</h2>
           <p>I'm Haoming, a master's student in artificial intelligence at the University of Chinese Academy of Sciences (UCAS). My research focuses on robotics, particularly on building robotic systems that can navigate and manipulate objects in entirely unfamiliar environments. I believe Physical AI is the next step toward artificial general intelligence (AGI). My recent interests span different world model paradigms, agentic robotics, and related topics.</p>
-          <p>I'm currently interning at AGIBOT and have previously interned at Flexiv and Rightly Robotics.</p>
+          <p>At Pyromind Dynamic, I work on robots for real-world tasks. My research includes reinforcement learning, Robot Use agents, and how learned models can control robots directly.</p>
           <p>I'm seeking <strong>industry positions and PhD opportunities starting in 2027</strong>. If you're interested in collaborating, please feel free to <a href="mailto:xuhaoming24@mails.ucas.ac.cn">get in touch</a>.</p>
         </section>
 
@@ -66,7 +68,54 @@
 
         <section id="publications" aria-labelledby="publications-heading">
           <h2 id="publications-heading">Publications</h2>
+          <p class="author-key"><sup>*</sup> Co-first authors.</p>
           <ol class="paper-list">
+            <li class="paper" id="recal-vla">
+              <a class="paper-visual" href="https://arxiv.org/abs/2611.41252" aria-label="Read ReCal-VLA">
+                <img src="./assets/img/recal-vla.webp" alt="Recorded cloth-folding actions replayed in a world model and on the physical robot" width="651" height="276" loading="lazy">
+                <span class="venue-badge preprint">arXiv 2026</span>
+              </a>
+              <div class="paper-info">
+                <h3><a href="https://arxiv.org/abs/2611.41252">ReCal-VLA: Sample-Efficient VLA Reinforcement Learning via Replay-Calibrated World-Model Mixing</a></h3>
+                <p class="authors">Xiaowen Chang<sup>*</sup>, <strong>Haoming Xu</strong><sup>*</sup> <span class="author-role">(Project Lead)</span>, Yiqi Deng, Yaqing Xu, Xiurui Guo, Wenchao Xue, Jiafeng Xu, Hao Dong</p>
+                <p class="paper-summary">Replays recorded actions in a world model to decide how much real and imagined experience to use in policy training.</p>
+                <div class="paper-links">
+                  <a href="https://arxiv.org/abs/2611.41252">Paper</a>
+                  <a href="https://github.com/zhaChang2/ReCal-VLA">Code</a>
+                  <a href="https://zhachang2.github.io/ReCal-VLA-page/">Project</a>
+                </div>
+              </div>
+            </li>
+
+            <li class="paper" id="spare">
+              <a class="paper-visual" href="https://arxiv.org/abs/2611.39458" aria-label="Read SPARE">
+                <img src="./assets/img/spare.webp" alt="Robot task stages showing when an existing motion primitive can be reused and when a new one is needed" width="730" height="409" loading="lazy">
+                <span class="venue-badge preprint">arXiv 2026</span>
+              </a>
+              <div class="paper-info">
+                <h3><a href="https://arxiv.org/abs/2611.39458">SPARE: Stage-Anchored Primitive Absorption and Residual Expansion for Lifelong VLAs</a></h3>
+                <p class="authors">Zhenlin He<sup>*</sup>, <strong>Haoming Xu</strong><sup>*</sup> <span class="author-role">(Project Lead)</span>, Mingyue Li, Lei Lei, Yaqing Xu, Jiafeng Xu, Hao Dong</p>
+                <p class="paper-summary">Reuses learned motions across tasks and adds a new expert when the robot encounters an unfamiliar motion.</p>
+                <div class="paper-links">
+                  <a href="https://arxiv.org/abs/2611.39458">Paper</a>
+                  <a href="https://github.com/hzl-banana/SPARE">Code</a>
+                </div>
+              </div>
+            </li>
+
+            <li class="paper" id="dime">
+              <div class="paper-visual" id="mimir">
+                <img src="./assets/img/dime-task.webp" alt="Kitchen task and partial camera observations from the earlier Mimir preprint" width="341" height="442" loading="lazy">
+                <span class="venue-badge preprint">Resubmitted</span>
+              </div>
+              <div class="paper-info">
+                <h3>DIME: A Dynamically Grounded Interactive-Environment Memory System for Embodied Agents</h3>
+                <p class="authors"><strong>Haoming Xu</strong><sup>*</sup>, Zhenlin He<sup>*</sup>, Hengyi Wang, Jiafeng Xu, Hao Dong</p>
+                <p class="paper-summary">Tracks where objects are and which steps are complete, then uses both memories to choose the next action.</p>
+                <div class="paper-links"><a href="https://arxiv.org/abs/2608.04933v1">Earlier preprint (Mimir)</a></div>
+              </div>
+            </li>
+
             <li class="paper" id="priormaskmap">
               <a class="paper-visual" href="https://github.com/healenrens/PriorMaskMap" aria-label="View PriorMaskMap code">
                 <img src="./assets/img/priormaskmap.png" alt="PriorMaskMap framework: prior confidence estimation, query generation, and feature fusion" width="900" height="376">
@@ -98,20 +147,6 @@
               </div>
             </li>
 
-            <li class="paper" id="mimir">
-              <a class="paper-visual" href="https://arxiv.org/abs/2608.04933" aria-label="Read Mimir">
-                <img src="./assets/img/mimir.jpg" alt="Mimir maintains world memory and task memory for embodied agents" width="900" height="376" loading="lazy">
-                <span class="venue-badge preprint">arXiv 2026</span>
-              </a>
-              <div class="paper-info">
-                <h3><a href="https://arxiv.org/abs/2608.04933">Mimir: A Neuro-Symbolic Memory System with Dynamic Grounding for Embodied Agents in Interactive Environments</a></h3>
-                <p class="authors"><strong>Haoming Xu</strong>, Zhenlin He, Hengyi Wang, Jiafeng Xu, Hao Dong</p>
-                <p class="venue">arXiv preprint, 2026.</p>
-                <p class="paper-summary">Connecting world state and task progress through memory and dynamic grounding.</p>
-                <div class="paper-links"><a href="https://arxiv.org/abs/2608.04933">Paper</a></div>
-              </div>
-            </li>
-
             <li class="paper" id="synthetic-deviation-maps">
               <a class="paper-visual" href="https://ieeexplore.ieee.org/abstract/document/11097394/" aria-label="Read Generating Synthetic Deviation Maps">
                 <img src="./assets/img/synthetic-deviation-maps.png" alt="Synthetic deviations in prior maps for evaluating online HD map construction" width="900" height="376" loading="lazy">
@@ -129,6 +164,35 @@
               </div>
             </li>
           </ol>
+        </section>
+
+        <section id="experience" aria-labelledby="experience-heading">
+          <h2 id="experience-heading">Work Experience</h2>
+          <ul class="experience-list">
+            <li>
+              <div class="employers">
+                <a href="https://www.agibot.com/"><img src="./assets/img/experience/agibot.png" alt="AGIBOT" width="241" height="51" loading="lazy"></a>
+              </div>
+              <strong>Research Intern</strong>
+              <span class="work-period"><time datetime="2026-02">Feb 2026</time> – <time datetime="2026-11">Nov 2026</time></span>
+            </li>
+            <li>
+              <div class="employers">
+                <a href="https://www.addx.net.cn/"><img src="./assets/img/experience/a4x.png" alt="A4x" width="300" height="97" loading="lazy"></a>
+                <a class="rightly-brand" href="https://www.rightly.ai/"><img src="./assets/img/experience/rightly.png" alt="" width="123" height="120" loading="lazy"><span>Rightly Robotics</span></a>
+              </div>
+              <strong>Research Intern</strong>
+              <span class="work-period"><time datetime="2024-12">Dec 2024</time> – <time datetime="2026-02">Feb 2026</time></span>
+            </li>
+            <li>
+              <div class="employers">
+                <a href="https://www.flexiv.com/"><img src="./assets/img/experience/flexiv.png" alt="Flexiv" width="300" height="55" loading="lazy"></a>
+                <a href="https://www.noematrix.ai/en"><img src="./assets/img/experience/noematrix.png" alt="Noematrix" width="300" height="71" loading="lazy"></a>
+              </div>
+              <strong>Research Intern</strong>
+              <span class="work-period"><time datetime="2024-03">Mar 2024</time> – <time datetime="2024-11">Nov 2024</time></span>
+            </li>
+          </ul>
         </section>
 
         <footer class="site-footer">

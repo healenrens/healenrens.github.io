@@ -34,14 +34,16 @@ header.profile { width: auto; float: none; position: sticky; top: 48px; padding:
 .portrait { width: 172px; height: 172px; margin: 0 auto 23px; }
 .portrait img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .profile h1 { font-size: 31px; margin-bottom: 12px; }
-.affiliation { font-size: 17px; line-height: 1.45; margin-bottom: 15px; }
+.affiliation { font-size: 17px; line-height: 1.45; margin-bottom: 5px; }
+.current-work { margin: 0; color: #516476; font-size: 15px; }
+.current-work strong { color: var(--navy); }
 .profile-links { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; gap: 4px; max-width: 260px; margin: 25px auto 0; }
 .profile-links a, .profile-links button { color: var(--navy); display: flex; flex-direction: column; align-items: center; gap: 5px; font: inherit; font-size: 12px; white-space: nowrap; }
 .profile-links button { border: 0; padding: 0; background: none; }
 .profile-links button:not(:disabled) { cursor: pointer; }
 .profile-links button:disabled { color: #8b99a8; opacity: 1; }
 .profile-links svg { width: 19px; height: 19px; fill: currentColor; }
-.section-nav { margin-top: 24px; display: flex; justify-content: center; gap: 10px; font-size: 14px; }
+.section-nav { margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 14px; }
 .section-nav a { color: #6e7480; }
 .section-nav span { color: #bdc4cd; }
 .content { min-width: 0; padding: 58px 0 35px; }
@@ -51,6 +53,10 @@ header.profile { width: auto; float: none; position: sticky; top: 48px; padding:
 .interests { padding-left: 19px; margin-bottom: 0; }
 .interests li { padding-left: 2px; margin-bottom: 3px; }
 .paper-list { list-style: none; margin: 25px 0 0; padding: 0; }
+.author-key { margin: -5px 0 15px; color: #536475; font-size: 14px; }
+.author-key + .paper-list { margin-top: 0; }
+.authors sup, .author-key sup { font-size: .8em; line-height: 0; }
+.author-role { color: #39556e; font-style: italic; white-space: nowrap; }
 .paper { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 23px; align-items: center; margin-bottom: 32px; }
 .paper:last-child { margin-bottom: 0; }
 .paper-visual { display: block; position: relative; padding-top: 27px; overflow: hidden; border-radius: 6px; border: 1px solid #e4e9ee; background: #fff; box-shadow: 0 2px 6px #0433610c; }
@@ -65,6 +71,22 @@ header.profile { width: auto; float: none; position: sticky; top: 48px; padding:
 .paper-links { display: flex; gap: 7px; margin-top: 8px; }
 .paper-links a { display: inline-block; padding: 1px 9px; border: 1px solid #697888; border-radius: 3px; color: #3b4f61; font-size: 13px; line-height: 1.5; }
 .paper-links a:hover { background: #f1f6fa; text-decoration: none; border-color: var(--navy); }
+
+.experience-list { margin: 0; padding: 0; list-style: none; }
+.experience-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 20px;
+  padding: 14px 0;
+}
+.experience-list li + li { border-top: 1px solid #e8edf0; }
+.employers { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.employers a { display: inline-flex; align-items: center; }
+.employers img { display: block; width: auto; height: auto; max-width: 100px; max-height: 25px; }
+.rightly-brand { gap: 4px; color: #20262c; font: 600 11px/1.2 system-ui, sans-serif; }
+.rightly-brand img { width: 24px; height: 24px; padding: 3px; background: #20262c; border-radius: 4px; object-fit: contain; }
+.work-period { color: #546677; font-size: 15px; font-variant-numeric: tabular-nums; }
 footer.site-footer { width: auto; float: none; position: static; display: flex; justify-content: space-between; gap: 15px; padding-top: 17px; border-top: 1px solid #edf0f2; color: #8d939b; text-align: left; font-size: 12px; }
 
 .galaxy { position: relative; width: 100%; height: 150px; overflow: hidden; pointer-events: none; background: linear-gradient(#fff 0%, #f1f4fa 12%, #a0aec5 27%, #3a4966 43%, #111e38 64%, #070e20 100%); }
@@ -86,6 +108,9 @@ footer.site-footer { width: auto; float: none; position: static; display: flex; 
   .content { padding-top: 39px; }
   .paper { grid-template-columns: 135px minmax(0, 1fr); gap: 16px; }
   .paper-visual img { height: 98px; }
+  .experience-list li { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 0 12px; }
+  .employers { grid-row: span 2; }
+  .work-period { grid-column: 2; }
 }
 @media (max-width: 680px) {
   .galaxy { height: 110px; }
