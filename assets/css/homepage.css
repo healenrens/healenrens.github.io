@@ -36,7 +36,7 @@ header.profile { width: auto; float: none; position: sticky; top: 48px; padding:
 .profile h1 { font-size: 31px; margin-bottom: 12px; }
 .affiliation { font-size: 17px; line-height: 1.45; margin-bottom: 5px; }
 .current-work { margin: 0; color: #516476; font-size: 15px; }
-.current-work strong { color: var(--navy); }
+.current-work a { font-weight: 600; }
 .profile-links { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; gap: 4px; max-width: 260px; margin: 25px auto 0; }
 .profile-links a, .profile-links button { color: var(--navy); display: flex; flex-direction: column; align-items: center; gap: 5px; font: inherit; font-size: 12px; white-space: nowrap; }
 .profile-links button { border: 0; padding: 0; background: none; }
@@ -75,7 +75,7 @@ header.profile { width: auto; float: none; position: sticky; top: 48px; padding:
 .experience-list { margin: 0; padding: 0; list-style: none; }
 .experience-list li {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 9rem;
   align-items: center;
   gap: 4px 20px;
   padding: 14px 0;
@@ -84,9 +84,11 @@ header.profile { width: auto; float: none; position: sticky; top: 48px; padding:
 .employers { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .employers a { display: inline-flex; align-items: center; }
 .employers img { display: block; width: auto; height: auto; max-width: 100px; max-height: 25px; }
+.pyromind-brand { max-width: 100%; padding: 6px 8px; border-radius: 4px; background: #181828; }
+.employers .pyromind-brand img { width: 134px; max-width: 100%; }
 .rightly-brand { gap: 4px; color: #20262c; font: 600 11px/1.2 system-ui, sans-serif; }
 .rightly-brand img { width: 24px; height: 24px; padding: 3px; background: #20262c; border-radius: 4px; object-fit: contain; }
-.work-period { color: #546677; font-size: 15px; font-variant-numeric: tabular-nums; }
+.work-period { color: #546677; font-size: 15px; font-variant-numeric: tabular-nums; text-align: right; }
 footer.site-footer { width: auto; float: none; position: static; display: flex; justify-content: space-between; gap: 15px; padding-top: 17px; border-top: 1px solid #edf0f2; color: #8d939b; text-align: left; font-size: 12px; }
 
 .galaxy { position: relative; width: 100%; height: 150px; overflow: hidden; pointer-events: none; background: linear-gradient(#fff 0%, #f1f4fa 12%, #a0aec5 27%, #3a4966 43%, #111e38 64%, #070e20 100%); }
@@ -110,7 +112,7 @@ footer.site-footer { width: auto; float: none; position: static; display: flex; 
   .paper-visual img { height: 98px; }
   .experience-list li { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 0 12px; }
   .employers { grid-row: span 2; }
-  .work-period { grid-column: 2; }
+  .work-period { grid-column: 2; text-align: left; }
 }
 @media (max-width: 680px) {
   .galaxy { height: 110px; }
