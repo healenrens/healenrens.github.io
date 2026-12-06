@@ -19,6 +19,13 @@
   font-display: swap;
   src: url("../fonts/crimson-pro-italic.ttf") format("truetype");
 }
+@font-face {
+  font-family: "Allura";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/allura-latin-regular.woff2") format("woff2");
+}
 
 :root {
   color-scheme: light;
@@ -157,6 +164,12 @@ header.profile {
 }
 .content h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
 #about-me p { max-width: 71ch; margin: 0 0 10px; }
+#about-me .about-motto {
+  margin-bottom: 18px;
+  color: #354e66;
+  font: 400 clamp(29px, 2.8vw, 34px)/1.23 "Allura", "Snell Roundhand", cursive;
+  text-wrap: balance;
+}
 #about-me a, .current-work a { text-decoration: underline; text-decoration-color: #9aadb6; text-underline-offset: 3px; }
 .interests { display: grid; gap: 5px; margin: 0; padding: 2px 0 2px 16px; border-left: 2px solid #abbcc6; list-style: none; }
 
