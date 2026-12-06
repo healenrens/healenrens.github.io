@@ -1,28 +1,19 @@
-// The two layers are drawn only on resize. Only the larger stars change opacity.
-const sky = document.querySelector(".galaxy");
-const starLayers = [...sky.querySelectorAll("canvas")];
-const starColors = ["#778da9", "#9c9ab7", "#ffffff"];
-const glintShape = new Path2D("M0 -1 Q.1 -.1 1 0 Q.1 .1 0 1 Q-.1 .1 -1 0 Q-.1 -.1 0 -1Z");
-
-const stars = Array.from({ length: 360 }, (_, index) => {
+// Keep the star pattern in place on resize. CSS fades only the brighter stars.
+const stars = Array.from({ length: 900 }, (_, index) => {
   const x = Math.random();
-  const midline = .85 - .36 * x - .09 * Math.sin(Math.PI * 2 * x);
-  const spread = (Math.random() + Math.random() - 1) * .26;
+  const spread = Math.random() + Math.random() + Math.random() - 1.5;
   return {
     x,
-    y: index % 3 === 0 ? Math.random() : midline + spread,
-    radius: .4 + Math.random() * .65,
-    opacity: .24 + Math.random() * .48,
-    color: starColors[index % starColors.length],
-    glint: index % 27 === 4,
+    y: index % 3 === 0 ? Math.random() : .88 - x * .44 + spread * .15,
+    radius: index % 17 === 0 ? 1.12 : .26 + Math.random() * .56,
+    opacity: .32 + Math.random() * .68,
+    color: index % 7 === 0 ? "#ffe7c9" : "#e3efff",
   };
 });
 
-function drawGalaxy() {
-  const width = sky.clientWidth;
-  const height = starLayers[0].clientHeight;
+function drawSky(field, { width, height }) {
   const ratio = Math.min(window.devicePixelRatio, 2);
-  const [dust, glints] = starLayers.map(canvas => {
+  const [dust, starlight] = [...field.querySelectorAll("canvas")].map(canvas => {
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     const context = canvas.getContext("2d");
@@ -30,26 +21,29 @@ function drawGalaxy() {
     return context;
   });
 
-  glints.fillStyle = "#8296b5";
-  const count = Math.min(stars.length, Math.round(width / 5));
-  for (let i = 0; i < count; i++) {
-    const star = stars[i];
+  const count = Math.min(stars.length, Math.round(width * .55));
+  for (let index = 0; index < count; index++) {
+    const star = stars[index];
     const x = star.x * width;
     const y = star.y * height;
-    dust.fillStyle = star.color;
-    dust.globalAlpha = star.opacity;
-    dust.beginPath();
-    dust.arc(x, y, star.radius, 0, Math.PI * 2);
-    dust.fill();
-
-    if (star.glint) {
-      glints.save();
-      glints.translate(x, y);
-      glints.scale(2.6 + star.radius, 3.3 + star.radius);
-      glints.fill(glintShape);
-      glints.restore();
+    const bright = star.radius > 1;
+    const context = bright ? starlight : dust;
+    context.globalAlpha = star.opacity;
+    if (bright) {
+      const glow = context.createRadialGradient(x, y, 0, x, y, 4.5);
+      glow.addColorStop(0, "#e1efff9c");
+      glow.addColorStop(1, "#e1efff00");
+      context.fillStyle = glow;
+      context.fillRect(x - 4.5, y - 4.5, 9, 9);
     }
+    context.fillStyle = star.color;
+    context.beginPath();
+    context.arc(x, y, star.radius, 0, 2 * Math.PI);
+    context.fill();
   }
 }
 
-new ResizeObserver(drawGalaxy).observe(sky);
+const skyResize = new ResizeObserver(entries => {
+  for (const entry of entries) drawSky(entry.target, entry.contentRect);
+});
+for (const field of document.querySelectorAll(".starfield")) skyResize.observe(field);
