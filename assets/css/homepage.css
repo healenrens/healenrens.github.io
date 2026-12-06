@@ -31,6 +31,7 @@
   --night: #0c162b;
   --twilight: #536884;
   --sky-depth: 150px;
+  --sky-rise: clamp(165px, 13vw, 210px);
   --footer-light: #e1eaf3;
   --frame: min(1120px, calc(100% - 72px));
 }
@@ -51,6 +52,8 @@ a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 
 :where(a, button):focus-visible { outline: 2px solid #367596; outline-offset: 3px; border-radius: 2px; }
 
 div.wrapper {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr);
   align-items: start;
@@ -77,13 +80,15 @@ header.profile {
   position: absolute;
   z-index: -1;
   inset: 0 0 auto;
-  height: 124px;
+  height: 226px;
   overflow: hidden;
   border-radius: 11px 11px 0 0;
   background:
-    radial-gradient(ellipse at 95% 101%, #647b97a3, transparent 63%),
-    linear-gradient(145deg, var(--night) 3%, #233958 62%, #435574);
+    radial-gradient(ellipse 100% 66% at 94% 13%, #788fad59, transparent 79%),
+    linear-gradient(to bottom, var(--night), #243951 22%, #536983 40%,
+      #91a2b5 56%, #c4ced8 70%, #e9edf1 84%, #fafbfc 94%, #fff);
 }
+.profile-sky canvas { mask-image: linear-gradient(#000 14%, #000e 36%, #0006 62%, transparent 83%); }
 .portrait {
   width: 158px;
   height: 158px;
@@ -152,7 +157,6 @@ header.profile {
 }
 .content h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
 #about-me p { max-width: 71ch; margin: 0 0 10px; }
-#about-me .bio-lead { color: var(--ink); font-size: clamp(22px, 1.9vw, 26px); line-height: 1.26; margin-bottom: 13px; }
 #about-me a, .current-work a { text-decoration: underline; text-decoration-color: #9aadb6; text-underline-offset: 3px; }
 .interests { display: grid; gap: 5px; margin: 0; padding: 2px 0 2px 16px; border-left: 2px solid #abbcc6; list-style: none; }
 
@@ -215,7 +219,7 @@ a.paper-visual:hover { border-color: #829cad; }
 .experience-list > li > strong { text-align: left; font-size: 17px; line-height: 1.3; }
 .work-period { color: var(--muted); font: 12px/1.45 system-ui, sans-serif; font-variant-numeric: tabular-nums; text-align: right; }
 
-/* The twilight starts in the existing bottom margin. Only the night band occupies layout space. */
+/* Extend twilight behind the last rows without adding space below the content. */
 footer.site-footer {
   position: relative;
   isolation: isolate;
@@ -228,18 +232,18 @@ footer.site-footer {
 .galaxy {
   position: absolute;
   z-index: -1;
-  inset: -44px 0 0;
+  inset: calc(0px - var(--sky-rise)) 0 0;
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 62% 35% at 17% 35%, #f8ede38c, transparent 90%),
-    linear-gradient(to bottom, var(--paper), #f5f4f0 10%, #dce1e3 22%, #aab8c8 34%,
-      #778ba3 45%, var(--twilight) 56%, #324965 67%, #1e314d 78%, #13233b 90%, var(--night));
+    radial-gradient(ellipse 62% 21% at 17% 44%, #f8ede363, transparent 90%),
+    linear-gradient(to bottom, var(--paper), #f7f7f5 15%, #e8edf0 32%, #d7dfe5 44%,
+      #b7c4d1 53%, #8e9fb2 62%, var(--twilight) 72%, #324965 81%, #1e314d 88%, var(--night));
 }
 .galaxy::before {
   content: "";
   position: absolute;
-  inset: 52% -8% -7%;
+  inset: 62% -8% -7%;
   transform: skewY(-2deg);
   background:
     radial-gradient(ellipse 46% 60% at 22% 65%, #9586b359, transparent),
@@ -248,7 +252,7 @@ footer.site-footer {
   filter: blur(7px);
 }
 .starfield canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.galaxy canvas { mask-image: linear-gradient(transparent 16%, #000 66%); }
+.galaxy canvas { mask-image: linear-gradient(transparent 25%, #0003 47%, #000 74%); }
 .footer-credit {
   position: absolute;
   inset: auto 0 16px;
@@ -280,10 +284,10 @@ footer.site-footer {
   .work-period { grid-column: 2; align-self: start; text-align: left; }
 }
 @media (max-width: 740px) {
-  :root { --frame: min(560px, calc(100% - 40px)); --sky-depth: 110px; }
+  :root { --frame: min(560px, calc(100% - 40px)); --sky-depth: 110px; --sky-rise: 138px; }
   div.wrapper { display: block; padding-top: 22px; }
   header.profile { position: relative; top: auto; padding: 19px 16px 15px; }
-  .profile-sky { height: 98px; }
+  .profile-sky { height: 185px; }
   .portrait { width: 132px; height: 132px; margin-bottom: 13px; }
   .profile h1 { font-size: 32px; }
   .profile-links { margin-top: 14px; }
